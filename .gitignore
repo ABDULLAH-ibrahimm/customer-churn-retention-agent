@@ -1,0 +1,14 @@
+# secrets
+.env
+
+# python
+venv/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# generated / large
+chroma_store/
+.ipynb_checkpoints/
+*.csv
