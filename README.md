@@ -15,6 +15,8 @@ recommends what to do and how to talk to the customer. An LLM, controlled by a
 
 Predictions are estimates that support staff; they are not final decisions.
 
+> **Live demo:** https://churn-retention-agent.streamlit.app
+>
 > **Quick start (Arabic, step by step for the team): [SETUP_AR.md](SETUP_AR.md)**
 
 ---
