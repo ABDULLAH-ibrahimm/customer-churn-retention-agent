@@ -10,6 +10,7 @@ Needs GROQ_API_KEY, the trained model, ChromaDB and (for cases a/b/d) Neo4j.
 """
 import asyncio
 import json
+import os
 import sys
 import time
 from datetime import datetime, timezone
@@ -80,7 +81,10 @@ def pretty(value):
 def to_markdown(results):
     lines = ["# Agent test logs", "",
              f"Generated: {datetime.now(timezone.utc).isoformat(timespec='seconds')}  ",
-             "Model: Groq `llama-3.3-70b-versatile` · max 5 tool iterations", "",
+             f"Model: Groq `{os.getenv('LLM_MODEL', 'openai/gpt-oss-120b')}` "
+             f"(fallbacks when its quota is used up: "
+             f"`{os.getenv('LLM_FALLBACK_MODELS', 'qwen/qwen3.8-27b,openai/gpt-oss-20b')}`) "
+             "· max 5 tool iterations", "",
              "| Case | Iterations | Tools used | Time (s) |", "|---|---|---|---|"]
     for r in results:
         lines.append(f"| {r['id']} | {r['iterations']} | {', '.join(r['tools_used']) or '-'} | {r['seconds']} |")

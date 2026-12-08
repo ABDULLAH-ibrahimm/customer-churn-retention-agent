@@ -33,7 +33,7 @@ How to work:
   depend on each other, call them together in the SAME response
   (parallel tool calls); this counts as one round.
 - Do not repeat a tool call with almost the same arguments. For a
-  customer, make ONE search_retention_policies call (no topic, top_k 5)
+  customer, make ONE search_retention_policies call (no topic, top_k 3)
   whose query names all the customer's main risk signals, e.g.
   "payment delay 25 days, 8 support calls, low usage, inactive 25 days".
 - Typical plans:

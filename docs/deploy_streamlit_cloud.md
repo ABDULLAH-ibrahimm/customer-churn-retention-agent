@@ -78,6 +78,7 @@ The script is idempotent: running it again does not duplicate data
    LLM_PROVIDER = "groq"
    LLM_MODEL = "openai/gpt-oss-120b"
    GROQ_API_KEY = "gsk_..."
+   LLM_FALLBACK_MODELS = "qwen/qwen3.8-27b,openai/gpt-oss-20b"
    NEO4J_URI = "neo4j+s://xxxxxxxx.databases.neo4j.io"
    NEO4J_USERNAME = "neo4j"
    NEO4J_PASSWORD = "..."

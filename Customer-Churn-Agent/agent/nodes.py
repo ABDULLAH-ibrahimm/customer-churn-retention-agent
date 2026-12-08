@@ -102,6 +102,13 @@ def create_agent_node(llm, tools):
                 "I encountered an error while processing your request. "
                 "Please try again."
             )
+            # Free Groq tier: too many tokens in one minute (HTTP 429).
+            # Tell the user exactly what to do instead of a generic error.
+            if "rate limit" in str(error).lower() or "429" in str(error):
+                error_message = (
+                    "The free LLM usage limit for this minute was reached. "
+                    "Please wait about one minute and send your question again."
+                )
 
             return {
                 "final_answer": error_message,
@@ -254,6 +261,7 @@ Requirements:
             answer = str(response.content)
 
         except Exception:
+            # e.g. LLM rate limit: keep a safe fallback answer
 
             logger.exception("Final response generation failed")
 

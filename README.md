@@ -51,6 +51,12 @@ Full diagrams (state, tools, graph model, example sequence):
 **[docs/architecture.md](docs/architecture.md)**.
 
 - **LLM:** Groq `openai/gpt-oss-120b` with tool calling (`LLM_MODEL` in `.env`).
+  The free Groq tier limits every model separately (gpt-oss-120b: 8,000 tokens
+  per minute, 200,000 per day; one heavy question uses ~10,000). So `get_llm()`
+  returns an `LLMWithFallback`: if a model fails (quota used up, or it writes
+  a tool call as text) the next model is used: `qwen/qwen3.8-27b`, then
+  `openai/gpt-oss-20b` (`LLM_FALLBACK_MODELS`). Tool results are kept compact
+  for the same reason.
 - **UI:** Streamlit chat (`streamlit_app.py`) with a per-iteration trace and a
   tool-status sidebar. A command-line chat is in `Customer-Churn-Agent/main.py`.
 

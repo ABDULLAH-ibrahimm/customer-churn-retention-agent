@@ -7,7 +7,7 @@ node and still return an answer.
 from langchain_core.messages import AIMessage, HumanMessage
 
 from agent.graph import build_agent
-from integration.dependencies import get_tools
+from integration.dependencies import LLMWithFallback, get_tools
 
 
 class AlwaysCallsToolLLM:
@@ -40,3 +40,25 @@ async def test_agent_stops_after_five_tool_rounds():
     assert len(tool_runs) == 5
     # every logged tool output is the JSON returned by the tool
     assert all('"missing_input"' in log["tool_output"] for log in tool_runs)
+
+
+class FakeModel:
+    """Returns a fixed reply, or raises it if it is an exception."""
+
+    def __init__(self, reply):
+        self.reply = reply
+
+    async def ainvoke(self, messages, **kwargs):
+        if isinstance(self.reply, Exception):
+            raise self.reply
+        return AIMessage(content=self.reply)
+
+
+async def test_fallback_skips_failing_and_broken_models():
+    llm = LLMWithFallback([
+        FakeModel(RuntimeError("429 rate limit")),       # quota used up
+        FakeModel("<tool_call><function=predict_churn>"),  # tool call written as text
+        FakeModel("A good answer."),
+    ])
+    response = await llm.ainvoke([HumanMessage(content="hi")])
+    assert response.content == "A good answer."

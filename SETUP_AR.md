@@ -225,7 +225,8 @@ docker compose exec app python scripts/run_test_cases.py
 | المربع الأحمر chroma: FAILED ... timed out | النت فصل وهو بينزّل موديل الـ embeddings. دوس **Retry setup** في الموقع |
 | المربع الأحمر neo4j: FAILED | استنى دقيقة ودوس **Retry setup**. لو لسه أحمر: `docker compose restart neo4j` |
 | neo4j: Neo4j ready (0 customers ...) | ملف الـ CSV مش في فولدر data أو اسمه غلط. حطه (الخطوة 4) وبعدين اكتب `docker compose restart app` |
-| الرد بيقول I encountered an error ... | مفتاح Groq غلط أو خلصت الحصة المجانية للدقيقة. استنى دقيقة وجرب تاني. لو فضلت، اتأكد من المفتاح في .env وبعدين `docker compose up -d` |
+| الرد بيقول The free LLM usage limit ... was reached | خلصت الحصة المجانية بتاعة Groq للدقيقة أو لليوم، على كل الموديلات. استنى دقيقة وجرب تاني. حصة اليوم بتتجدد تدريجيًا خلال 24 ساعة |
+| الرد بيقول I encountered an error ... | غالبًا مفتاح Groq غلط. اتأكد منه في .env وبعدين اكتب `docker compose up -d` |
 | الجهاز بقى بطيء جدًا | Docker بياخد رامات. اقفل البرامج التقيلة، أو وقف المشروع بـ `docker compose down` لما تخلص |
 
 ---
