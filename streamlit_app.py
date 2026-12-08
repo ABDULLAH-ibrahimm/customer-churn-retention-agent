@@ -78,6 +78,8 @@ with st.sidebar:
     st.header("Tools status")
     for name, text in status.items():
         (st.error if "FAILED" in text or "MISSING" in text else st.success)(f"{name}: {text}")
+    # Shows which code version is running (handy after a redeploy).
+    st.caption("App version: 2026-12-08 · LLM fallback")
     if st.button("Retry setup"):  # e.g. after Neo4j comes back online
         prepare.clear()
         st.rerun()
