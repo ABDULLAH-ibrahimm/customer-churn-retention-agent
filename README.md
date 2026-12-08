@@ -133,8 +133,8 @@ Code: [`Customer-Churn-Agent/agent/`](Customer-Churn-Agent/agent/) (`graph.py`,
 Needs Docker Desktop. Runs Neo4j 5 + the Streamlit app.
 
 ```powershell
-git clone https://github.com/jookhalifa1/DataScienceproject-.git
-cd DataScienceproject-
+git clone https://github.com/ABDULLAH-ibrahimm/customer-churn-retention-agent.git
+cd customer-churn-retention-agent
 copy .env.example .env        # then edit .env: GROQ_API_KEY and NEO4J_PASSWORD
 mkdir data                    # put customer_churn_dataset-training-master.csv here
 docker compose up --build -d

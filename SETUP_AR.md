@@ -43,17 +43,16 @@
 
 **الطريقة الأسهل (من غير git):**
 
-1. افتح لينك الـ repo اللي اتبعتلك.
-2. فوق على الشمال فيه زرار مكتوب عليه **master**. دوس عليه واختار **integration-streamlit-docker**.
-3. دوس على الزرار الأخضر **Code**، وبعدين **Download ZIP**.
-4. فك الضغط في مكان سهل، مثلًا `D:\churn-project`.
-5. ادخل الفولدر وتأكد إنك شايف جواه ملفات زي `docker-compose.yml` و `Dockerfile` و `README.md`.
+1. افتح لينك الـ repo: https://github.com/ABDULLAH-ibrahimm/customer-churn-retention-agent
+2. دوس على الزرار الأخضر **Code**، وبعدين **Download ZIP**.
+3. فك الضغط في مكان سهل، مثلًا `D:\churn-project`.
+4. ادخل الفولدر وتأكد إنك شايف جواه ملفات زي `docker-compose.yml` و `Dockerfile` و `README.md`.
    لو لقيت فولدر جوه فولدر، ادخل الفولدر اللي جواه، لأن ده فولدر المشروع.
 
 **لو عندك git** تقدر تعمل كده بدل الخطوات اللي فوق:
 
 ```
-git clone -b integration-streamlit-docker https://github.com/jookhalifa1/DataScienceproject-.git
+git clone https://github.com/ABDULLAH-ibrahimm/customer-churn-retention-agent.git
 ```
 
 ---

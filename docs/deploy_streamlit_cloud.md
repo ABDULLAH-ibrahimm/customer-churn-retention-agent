@@ -65,8 +65,8 @@ The script is idempotent: running it again does not duplicate data
 2. Go to <https://share.streamlit.io> -> sign in with GitHub -> **Create app**
    -> **Deploy a public app from GitHub**.
 3. Fill in:
-   - **Repository:** `jookhalifa1/DataScienceproject-`
-   - **Branch:** `integration-streamlit-docker` (or `master` after merging)
+   - **Repository:** `ABDULLAH-ibrahimm/customer-churn-retention-agent`
+   - **Branch:** `integration-streamlit-docker`
    - **Main file path:** `streamlit_app.py`
 4. Open **Advanced settings**:
    - **Python version:** `3.13` (the same as Docker, so the saved model loads
