@@ -43,6 +43,9 @@ class HashEmbeddingFunction(EmbeddingFunction):
 def get_embedding_function():
     if EMBEDDING_BACKEND == "hash":
         return HashEmbeddingFunction()
+    if EMBEDDING_BACKEND == "onnx":
+        from chromadb.utils.embedding_functions import ONNXMiniLM_L6_V2
+        return ONNXMiniLM_L6_V2()
     if EMBEDDING_BACKEND == "sentence-transformers":
         from chromadb.utils import embedding_functions
         return embedding_functions.SentenceTransformerEmbeddingFunction(model_name=EMBEDDING_MODEL)

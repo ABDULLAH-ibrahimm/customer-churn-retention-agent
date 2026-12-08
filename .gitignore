@@ -12,3 +12,14 @@ __pycache__/
 chroma_store/
 .ipynb_checkpoints/
 *.csv
+
+# local data / secrets
+data/
+.streamlit/secrets.toml
+
+# personal editor / tooling files and course material (not part of the code)
+.claude/
+.vscode/
+CLAUDE.md
+*.zip
+docs/*.pdf

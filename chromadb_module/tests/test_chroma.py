@@ -55,7 +55,8 @@ def test_bad_inputs():
 
 def test_customer_profile():
     out = retention_for_customer_tool({"payment_delay": 20, "support_calls": 8, "subscription_type": "Basic",
-                                       "contract_length": "Monthly", "usage_frequency": 3, "tenure": 5})
+                                       "contract_length": "Monthly", "usage_frequency": 3, "tenure": 5},
+                                     top_k=4)
     assert {"payment_delay", "support_calls", "low_usage", "short_tenure", "monthly_contract"} <= set(out["signals"])
     assert 1 <= len(out["results"]) <= 4
 

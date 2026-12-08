@@ -1,4 +1,10 @@
+"""Command-line chat with the agent (the Streamlit app is the web version).
 
+Run from inside this folder:
+    cd Customer-Churn-Agent
+    python main.py
+Type 'exit' to quit.
+"""
 import asyncio
 import logging
 
@@ -8,6 +14,7 @@ from agent.graph import build_agent
 from integration.dependencies import get_llm, get_tools
 
 
+# Print the agent/tool log lines (iteration, action, input, output) while it runs.
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s | %(levelname)s | %(message)s"
@@ -25,8 +32,9 @@ async def main():
     tools = get_tools()
 
     # LangGraph workflow.
-    agent = build_agent(llm, tools) 
+    agent = build_agent(llm, tools)
 
+    # Messages of earlier turns, so the agent remembers the conversation.
     conversation_history = []
 
     print("\nAgent is ready!")
@@ -44,6 +52,7 @@ async def main():
             print("Please enter a valid message.\n")
             continue
 
+        # A fresh state for every question: iteration counter starts at 0.
         initial_state = {
             "messages": [
                 *conversation_history,
@@ -56,7 +65,7 @@ async def main():
 
         try:
 
-            result = await agent.ainvoke(initial_state) #call in asynchronous
+            result = await agent.ainvoke(initial_state)  # run the graph (async)
 
             conversation_history = result["messages"]
 
@@ -72,7 +81,7 @@ async def main():
 
             print("\n" + "-" * 55 + "\n")
 
-        except Exception as error:
+        except Exception:
 
             logging.exception("Agent execution failed")
 
